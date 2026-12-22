@@ -2,7 +2,7 @@
   "name": "orchid-pagination",
   "type": "module",
   "version": "2.4.3",
-  "packageManager": "bun@1.3.14",
+  "packageManager": "bun@1.5.0",
   "description": "Orchid ORM query pagination helpers",
   "author": "Ilya Semenov",
   "license": "MIT",
@@ -40,7 +40,7 @@
     "prepare": "lefthook install",
     "prepublishOnly": "bun run build",
     "test": "bun test",
-    "types": "tsc && tsc -p tests/tsconfig.json"
+    "types": "bun check && bun check -p tests"
   },
   "peerDependencies": {
     "@types/node": ">=18",
@@ -50,15 +50,14 @@
     "@arethetypeswrong/core": "^0.18.5",
     "@changesets/cli": "^2.31.1",
     "@ilyasemenov/eslint-config": "^1.4.2",
-    "@tsconfig/bun": "^1.0.10",
-    "@types/bun": "1.3.14",
+    "@tsconfig/bun": "^1.0.12",
+    "@types/bun": "^1.5.0",
     "@types/node": "^22.10.1",
-    "@typescript/native": "npm:typescript@~7.0.2",
     "eslint": "^9.35.0",
     "orchid-orm": "1.78.5",
     "postgres": "^3.4.9",
     "publint": "^0.3.22",
     "tsdown": "^0.22.14",
-    "typescript": "6.0.3"
+    "typescript": "~6.0.3"
   }
 }

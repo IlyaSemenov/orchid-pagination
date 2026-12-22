@@ -51,13 +51,30 @@ function runTsc(packageName: string, layout: string, config: string) {
   run(["node", join(root, "node_modules", packageName, "lib/tsc.js"), "-p", config], getConsumerDir(layout))
 }
 
+/**
+ * Returns the errors that the TypeScript compiler installed as `packageName` finds in the declarations of `orchid-pagination`.
+ *
+ * It checks the declarations of all libraries, so the errors of Orchid ORM are left out.
+ */
+function findDeclarationErrors(packageName: string, layout: string): string[] {
+  const { stdout } = Bun.spawnSync({
+    cmd: ["node", join(root, "node_modules", packageName, "lib/tsc.js"), "-p", "tsconfig.json", "--skipLibCheck", "false"],
+    cwd: getConsumerDir(layout),
+    timeout: 60_000,
+  })
+  const errors = stdout.toString().split("\n").filter(line => line.includes("error TS"))
+  // Without the known errors of Orchid ORM, the compiler has not checked the declarations.
+  expect(errors).not.toBeEmpty()
+  return errors.filter(line => line.includes("/orchid-pagination/dist/"))
+}
+
 /** Returns the version of a dependency that the repository has installed. */
 async function readInstalledVersion(name: string): Promise<string> {
   const manifest = await Bun.file(join(root, "node_modules", name, "package.json")).json() as { version: string }
   return manifest.version
 }
 
-/** Creates a consumer project and installs the tarball, its peer dependencies, and the PostgreSQL client. */
+/** Creates a consumer project and installs the tarball, Orchid ORM, and the PostgreSQL client. */
 async function createConsumer(layout: typeof layouts[number], tarball: string) {
   const dir = getConsumerDir(layout)
   await mkdir(dir)
@@ -66,7 +83,7 @@ async function createConsumer(layout: typeof layouts[number], tarball: string) {
   const pages = await readFile(join(dir, "declaration-consumer/pages.ts"), "utf8")
   await writeFile(join(dir, "declaration-consumer/pages.cts"), pages.replace("users.js", "users.cjs"))
   const dependencies: Record<string, string> = { "orchid-pagination": `file:${tarball}` }
-  for (const name of ["orchid-orm", "postgres", "@types/node"]) {
+  for (const name of ["orchid-orm", "postgres"]) {
     dependencies[name] = await readInstalledVersion(name)
   }
   await writeFile(join(dir, "package.json"), JSON.stringify({ type: "module", dependencies }))
@@ -80,7 +97,9 @@ async function createConsumer(layout: typeof layouts[number], tarball: string) {
       // The consumer imports its modules by their file names, as Node.js requires.
       allowImportingTsExtensions: true,
       noEmit: true,
-      types: ["node"],
+      // The consumer has no types of Node.js; the DOM library declares `console` of the fixtures.
+      lib: ["esnext", "dom"],
+      types: [],
     },
     include: ["*.ts", "*.cts"],
   }))
@@ -115,12 +134,18 @@ afterAll(async () => {
 })
 
 describe.each(layouts)("%s consumer", (layout) => {
-  test.each([
+  describe.each([
     ["TypeScript 6", "typescript"],
     ["TypeScript 7", "@typescript/native"],
-  ])("type-checks as ESM and CommonJS with %s", (_, packageName) => {
-    runTsc(packageName, layout, "tsconfig.json")
-  }, 60_000)
+  ])("%s", (_, packageName) => {
+    test("type-checks the consumer as ESM and CommonJS", () => {
+      runTsc(packageName, layout, "tsconfig.json")
+    }, 60_000)
+
+    test("finds no errors in the declarations of the package", () => {
+      expect(findDeclarationErrors(packageName, layout)).toEqual([])
+    }, 60_000)
+  })
 
   if (layout === "hoisted") {
     // The declarations of the fixture name types of `pqb`, so TypeScript 6 cannot emit them in the isolated layout, and TypeScript 7.1 cannot in either.

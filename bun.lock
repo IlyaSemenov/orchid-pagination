@@ -21,7 +21,6 @@
         "typescript": "~6.0.3",
       },
       "peerDependencies": {
-        "@types/node": ">=18",
         "orchid-orm": "^1.51.0",
       },
     },

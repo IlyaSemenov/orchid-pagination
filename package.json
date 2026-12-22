@@ -37,6 +37,7 @@
   "scripts": {
     "build": "tsdown",
     "lint": "eslint --fix .",
+    "lint:check": "eslint .",
     "prepare": "lefthook install",
     "prepublishOnly": "bun run build",
     "test": "bun test",
@@ -49,11 +50,11 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@changesets/cli": "^2.31.1",
-    "@ilyasemenov/eslint-config": "^1.4.2",
+    "@ilyasemenov/eslint-config": "^2.0.2",
     "@tsconfig/bun": "^1.0.12",
     "@types/bun": "^1.5.0",
     "@types/node": "^22.10.1",
-    "eslint": "^9.35.0",
+    "eslint": "^10.17.0",
     "orchid-orm": "1.78.5",
     "postgres": "^3.4.9",
     "publint": "^0.3.22",

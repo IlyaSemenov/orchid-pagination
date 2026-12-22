@@ -2,7 +2,7 @@ import type { ListQuery } from "../types"
 
 /**
  * Minimal ref metadata shape reverse-engineered from and verified against
- * Orchid ORM 1.78.5.
+ * Orchid ORM 1.78.66.
  */
 export type QueryFieldRef = {
   toSQL(ctx: { values: unknown[] }): string
@@ -51,7 +51,7 @@ export function resolveQueryFieldRef(query: ListQuery, field: string): [ref: Que
     const quotedField = `"${field.replaceAll("\"", "\"\"")}"`
     const refSql = ref.toSQL({ values: [] })
     const selectedAliasSql = `${quotedField}.${quotedField}`
-    // Orchid ORM 1.78.5 represents a selected scalar relation as a one-element
+    // Orchid ORM 1.78.66 represents a selected scalar relation as a one-element
     // array, so its WHERE-safe alias reference has a `[1]` suffix.
     if (refSql !== selectedAliasSql && refSql !== `${selectedAliasSql}[1]`) {
       throw new Error(`Cannot reference selected expression alias "${field}" outside SELECT.`)

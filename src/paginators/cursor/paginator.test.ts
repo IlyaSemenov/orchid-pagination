@@ -95,6 +95,39 @@ describe("paginateByCursor", () => {
     }
   })
 
+  test("paginates a nullable enum order column in its declared order", async () => {
+    const row = {
+      uuid: "00000000-0000-0000-0000-000000000001",
+      timestamp: new Date("2020-01-01T00:00:00.000Z"),
+      timestamptz: new Date("2020-01-01T00:00:00.000Z"),
+      date: new Date("2020-01-01T00:00:00.000Z"),
+      numeric: "1",
+      integer: 1,
+    }
+    await db.cursorType.insertMany([
+      { ...row, id: 1, enum: "high" },
+      { ...row, id: 2, enum: "low" },
+      { ...row, id: 3, enum: null },
+      { ...row, id: 4, enum: "medium" },
+      { ...row, id: 5, enum: "low" },
+    ])
+
+    for (const { order, pages } of [
+      { order: { enum: "ASC", id: "ASC" }, pages: [[2, 5], [4, 1], [3]] },
+      { order: { enum: "ASC", id: "DESC" }, pages: [[5, 2], [4, 1], [3]] },
+      { order: { enum: "DESC", id: "ASC" }, pages: [[3, 1], [4, 2], [5]] },
+    ] as const) {
+      const query = () => db.cursorType.order(order)
+      const first = await paginateByCursor(query(), { limit: 2 })
+      const second = await paginateByCursor(query(), { limit: 2 }, { cursor: first.nextCursor })
+      const third = await paginateByCursor(query(), { limit: 2 }, { cursor: second.nextCursor })
+      const back = await paginateByCursor(query(), { limit: 2 }, { cursor: second.prevCursor })
+
+      expect([first, second, third].map(page => getIds(page.items))).toEqual(pages.map(ids => [...ids]))
+      expect(getIds(back.items)).toEqual([...pages[0]])
+    }
+  })
+
   test("throws for unordered queries", async () => {
     await expect(paginateByCursor(db.user.all(), { limit: 2 })).rejects.toThrow("Query must be ordered.")
   })

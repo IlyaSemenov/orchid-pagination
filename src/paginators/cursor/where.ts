@@ -34,7 +34,11 @@ export function buildCursorWhere(query: ListQuery, orderFields: OrderField[], pa
     if (part !== null) {
       // Keep postgres-js from applying the serializer inferred for the target
       // column before Bind; PostgreSQL casts the original cursor text instead.
-      const dataType = columnSql.result?.value?.dataType
+      // Orchid reports every enum column as "enum", which is not a PostgreSQL
+      // type. Leave enum values uncast so PostgreSQL infers the type from the
+      // column, even when the enum's schema is not in search_path.
+      const columnType = columnSql.result?.value?.dataType
+      const dataType = columnType === "enum" ? undefined : columnType
       fieldComponents.push({
         columnSql,
         valueSql: dataType ? query.qb.sql`${part}::text::${query.qb.sql({ raw: dataType })}` : query.qb.sql`${part}`,

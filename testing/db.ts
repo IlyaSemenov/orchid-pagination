@@ -64,6 +64,7 @@ class CursorTypeTable extends BaseTable {
     date: t.date(),
     numeric: t.decimal(),
     integer: t.integer(),
+    enum: t.enum("cursor_enum", ["low", "medium", "high"]).nullable(),
   }))
 }
 
@@ -84,6 +85,9 @@ export function useTestDb() {
       create table "user" (id serial not null primary key, name varchar not null, score integer, "group" varchar not null);
       create table "post" (id serial not null primary key, author_id integer references "user"(id) not null, text varchar);
       create table "task" (id serial not null primary key, due_at timestamp);
+      -- Keep the enum type outside search_path to cover schema-per-tenant databases.
+      create schema cursor_enum_schema;
+      create type cursor_enum_schema.cursor_enum as enum ('low', 'medium', 'high');
       create table cursor_type (
         id serial not null primary key,
         uuid uuid not null,
@@ -91,7 +95,8 @@ export function useTestDb() {
         timestamptz timestamptz not null,
         date date not null,
         numeric numeric not null,
-        integer integer not null
+        integer integer not null,
+        enum cursor_enum_schema.cursor_enum
       );
     `
   })

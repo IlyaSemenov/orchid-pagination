@@ -1,5 +1,16 @@
 # orchid-pagination
 
+## 2.5.0
+
+### Minor Changes
+
+- feaa8b2: Declare the supported runtimes: Node.js 22 or newer and Bun 1.4 or newer.
+
+### Patch Changes
+
+- 5cdc0a2: Remove the unneeded peer dependency on `@types/node`.
+- 610cd1a: Mark the package as side-effect free so that bundlers can drop its unused code.
+
 ## 2.4.4
 
 ### Patch Changes

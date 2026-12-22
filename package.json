@@ -12,6 +12,7 @@
     "url": "https://github.com/IlyaSemenov/orchid-pagination"
   },
   "bugs": "https://github.com/IlyaSemenov/orchid-pagination/issues",
+  "sideEffects": false,
   "imports": {
     "#testing": "./testing/index.ts"
   },

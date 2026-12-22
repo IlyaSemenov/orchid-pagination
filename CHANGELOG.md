@@ -1,5 +1,11 @@
 # orchid-pagination
 
+## 2.4.4
+
+### Patch Changes
+
+- 7126a86: Fixed the `type "enum" does not exist` error thrown when requesting the next or previous cursor page of a query ordered by an enum column.
+
 ## 2.4.3
 
 ### Patch Changes

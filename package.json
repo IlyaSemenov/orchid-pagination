@@ -1,7 +1,7 @@
 {
   "name": "orchid-pagination",
   "type": "module",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "packageManager": "bun@1.5.0",
   "description": "Orchid ORM query pagination helpers",
   "author": "Ilya Semenov",

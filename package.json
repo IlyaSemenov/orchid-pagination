@@ -33,6 +33,10 @@
   "publishConfig": {
     "access": "public"
   },
+  "engines": {
+    "bun": ">=1.4",
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsdown",
     "lint": "eslint --fix .",

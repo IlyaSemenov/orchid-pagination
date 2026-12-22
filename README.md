@@ -11,6 +11,8 @@ Pagination helpers for Orchid ORM:
 npm install orchid-pagination
 ```
 
+orchid-pagination runs on Node.js 22 or newer and Bun 1.4 or newer.
+
 ## Page number pagination
 
 ```ts

@@ -41,6 +41,7 @@
     "prepublishOnly": "bun run build",
     "release": "changesets-release",
     "test": "bun test",
+    "test:package": "bun run build && bun test --cwd tests/package ./consumer.package-test.ts",
     "types": "bun check && bun check -p tests"
   },
   "peerDependencies": {
@@ -54,6 +55,7 @@
     "@tsconfig/bun": "^1.0.12",
     "@types/bun": "^1.5.0",
     "@types/node": "^22.10.1",
+    "@typescript/native": "npm:typescript@~7.1.2",
     "changesets-release": "^2.4.1",
     "eslint": "^10.17.0",
     "orchid-orm": "1.78.66",

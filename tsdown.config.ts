@@ -6,5 +6,8 @@ export default defineConfig({
   dts: true,
   exports: true,
   publint: true,
-  attw: true,
+  attw: {
+    profile: "strict",
+    level: "error",
+  },
 })

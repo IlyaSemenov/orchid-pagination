@@ -37,13 +37,15 @@ This project uses Bun.
 - Build: `bun run build`
 - Type check: `bun run types`
 - Unit tests: `bun run test`
+- Package test: `bun run test:package`
 - Run the `types` script when public types or TypeScript configuration change.
 - Run the `test` script when behavior changes.
-- Run the `build` script when package exports, declarations, or supported runtimes change.
+- Run the `test:package` script when package exports, declarations, the build configuration, or supported versions change; it builds the package first.
 - Run `bun dedupe` after changing dependencies: the test workflow fails when `bun.lock` has duplicate versions.
 
-Tests run against the default local Postgres database; override this in `.env` if needed.
+The `test` script runs against the default local Postgres database; override this in `.env` if needed.
 The database should be empty; tests roll back all changes automatically.
+The `test:package` script does not use the database.
 
 ## Sandbox
 

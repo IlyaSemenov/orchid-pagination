@@ -9,7 +9,7 @@
   "homepage": "https://github.com/IlyaSemenov/orchid-pagination#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/IlyaSemenov/orchid-pagination"
+    "url": "git+https://github.com/IlyaSemenov/orchid-pagination.git"
   },
   "bugs": "https://github.com/IlyaSemenov/orchid-pagination/issues",
   "sideEffects": false,
@@ -27,9 +27,8 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.cts",
   "files": [
-    "dist",
-    "src",
-    "!src/**/*.test.*"
+    "README.md",
+    "dist"
   ],
   "publishConfig": {
     "access": "public"

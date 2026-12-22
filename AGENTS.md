@@ -27,21 +27,8 @@ Extend this guide with the package's source map, architecture, contracts, and te
 
 ## Changesets
 
-- Add one `.changeset/*.md` file for each independently releasable user-visible change.
-- Do not add changesets for internal refactors, maintenance, tests, or documentation changes that do not require a package release.
-- Choose the SemVer bump from the public contract: `patch` for backward-compatible fixes, `minor` for backward-compatible functionality, and `major` for breaking changes.
-- Create `.changeset/<unique-name>.md` with this format:
-
-```markdown
----
-"orchid-pagination": patch
----
-
-Describe the user-visible change.
-```
-
-- Write one or two sentences for package users that describe the observable change or new capability without implementation details or rationale.
-- Do not edit the package version or `CHANGELOG.md` by hand, and do not run `changeset version` or `changeset publish`; the release workflow consumes pending changesets.
+- Add changesets as [.changeset/README.md](.changeset/README.md) describes.
+- Do not start a commit subject with `Release `: the test workflow skips such commits as release commits.
 
 ## Checks
 
@@ -53,6 +40,7 @@ This project uses Bun.
 - Run the `types` script when public types or TypeScript configuration change.
 - Run the `test` script when behavior changes.
 - Run the `build` script when package exports, declarations, or supported runtimes change.
+- Run `bun dedupe` after changing dependencies: the test workflow fails when `bun.lock` has duplicate versions.
 
 Tests run against the default local Postgres database; override this in `.env` if needed.
 The database should be empty; tests roll back all changes automatically.

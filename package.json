@@ -31,8 +31,7 @@
     "!src/**/*.test.*"
   ],
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   },
   "scripts": {
     "build": "tsdown",
@@ -40,6 +39,7 @@
     "lint:check": "eslint .",
     "prepare": "lefthook install",
     "prepublishOnly": "bun run build",
+    "release": "changesets-release",
     "test": "bun test",
     "types": "bun check && bun check -p tests"
   },
@@ -49,11 +49,12 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
-    "@changesets/cli": "^2.31.1",
+    "@changesets/cli": "^3.2.0",
     "@ilyasemenov/eslint-config": "^2.0.2",
     "@tsconfig/bun": "^1.0.12",
     "@types/bun": "^1.5.0",
     "@types/node": "^22.10.1",
+    "changesets-release": "^2.4.1",
     "eslint": "^10.17.0",
     "orchid-orm": "1.78.5",
     "postgres": "^3.4.9",

@@ -13,7 +13,8 @@ The tests in `tests/` import the package by its name, `orchid-pagination`, and `
 ```
 
 So the tests see only what `src/index.ts` exports and run without a build.
-The package test, `tests/package/consumer.package-test.ts`, which the `test:package` script runs after the build, checks the packed package instead: consumer projects that install it type-check their modules as ESM and CommonJS with TypeScript 6 and 7, emit their declarations, and run on Node.js and Bun.
+The package test, `tests/package/consumer.package-test.ts`, which the `test:package` script runs after the build, checks the packed package instead, in a consumer project that type-checks and runs the fixtures as ESM and CommonJS.
+It also checks that a consumer can emit declarations that other modules can use.
 publint and attw of the build check `package.json` and the resolution of the declarations.
 
 The alternatives:

@@ -61,6 +61,7 @@
     "@typescript/native": "npm:typescript@~7.1.2",
     "changesets-release": "^2.4.1",
     "eslint": "^10.17.0",
+    "npm-consumer": "^1.0.3",
     "orchid-orm": "1.78.66",
     "postgres": "^4.3.0",
     "publint": "^0.3.25",

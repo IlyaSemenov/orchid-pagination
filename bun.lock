@@ -14,6 +14,7 @@
         "@typescript/native": "npm:typescript@~7.1.2",
         "changesets-release": "^2.4.1",
         "eslint": "^10.17.0",
+        "npm-consumer": "^1.0.3",
         "orchid-orm": "1.78.66",
         "postgres": "^4.3.0",
         "publint": "^0.3.25",
@@ -703,6 +704,8 @@
     "natural-orderby": ["natural-orderby@5.0.0", "", {}, "sha512-kKHJhxwpR/Okycz4HhQKKlhWe4ASEfPgkSWNmKFHd7+ezuQlxkA5cM3+XkBPvm1gmHen3w53qsYAv+8GwRrBlg=="],
 
     "node-releases": ["node-releases@2.0.70", "", {}, "sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA=="],
+
+    "npm-consumer": ["npm-consumer@1.0.3", "", { "dependencies": { "semver": "^7.8.6" } }, "sha512-HoDVU7IP3CMcZp6tpKLqCeg8yL9NmP296f8KrsueulLKz54cJGM47APGqam8ejzoA5kwE4YHGDMlK0ED5Vf5Hg=="],
 
     "nth-check": ["nth-check@2.1.1", "", { "dependencies": { "boolbase": "1.0.0" } }, "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w=="],
 

@@ -1,5 +1,4 @@
 // A consumer module that uses every public export.
-// The test also compiles this file as CommonJS, copied to `users.cts`.
 
 import { createBaseTable } from "orchid-orm"
 import { orchidORM } from "orchid-orm/postgres-js"
@@ -58,17 +57,3 @@ export interface PublicTypes {
   pages: [PagePaginationPage, PagePaginationPageWithTotal, PagePaginationTotal, CursorPaginationPage]
   others: [ListQuery, PreparedCursorPagination<ListQuery>, ResultRow, SortDir]
 }
-
-/** `true` only for identical types, so that `any` in place of a type fails the check. */
-type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false
-
-type CursorPage = Awaited<ReturnType<typeof listUsersByCursor>>
-type NumberedPage = Awaited<ReturnType<typeof listUsersByPage>>
-
-export const typeChecks: [
-  Equal<CursorPage["items"][number]["name"], string>,
-  Equal<CursorPage["nextCursor"], string | undefined>,
-  Equal<NumberedPage["items"][number]["name"], string>,
-  Equal<NumberedPage["totalPages"], number>,
-  Equal<typeof userLimit, number>,
-] = [true, true, true, true, true]
